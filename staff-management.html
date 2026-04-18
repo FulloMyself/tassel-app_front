@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Management | Tassel Atelier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-bright": "#fbf9f6", "inverse-surface": "#30312f", "surface-container": "#efeeeb",
+            "outline": "#7f756b", "surface-container-low": "#f5f3f0", "surface-container-high": "#eae8e5",
+            "outline-variant": "#d1c4b8", "surface-container-highest": "#e4e2df", "background": "#fbf9f6",
+            "inverse-primary": "#e0c29e", "primary": "#6f583b", "primary-container": "#897051",
+            "secondary": "#5f5e5c", "tertiary": "#4f5d71", "error": "#ba1a1a", "surface": "#fbf9f6",
+            "on-surface": "#1b1c1a", "on-primary": "#ffffff", "on-background": "#1b1c1a"
+          },
+          fontFamily: { "headline": ["Cormorant Garamond", "serif"], "body": ["Jost", "sans-serif"], "label": ["Jost", "sans-serif"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Jost', sans-serif; }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .primary-gradient { background: linear-gradient(135deg, #6f583b 0%, #897051 100%); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+  <!-- Side Navigation (same as dashboard) -->
+  <aside class="h-screen w-72 sticky left-0 border-r-0 bg-stone-50/80 backdrop-blur-2xl shadow-[32px_0_32px_rgba(0,0,0,0.04)] flex flex-col py-8 px-6 z-50">
+    <div class="mb-10 px-2">
+      <h1 class="font-serif text-2xl italic text-amber-800">Tassel Atelier</h1>
+      <p class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-400 mt-1">Administrative Portal</p>
+    </div>
+    <nav class="flex-1 space-y-2">
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-500 font-medium hover:text-stone-800 hover:bg-stone-100/50 transition-all" href="dashboard.html">
+        <span class="material-symbols-outlined">dashboard</span><span class="text-sm">Dashboard</span>
+      </a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-amber-800 font-semibold border-r-4 border-amber-800 bg-stone-100/50" href="staff-management.html">
+        <span class="material-symbols-outlined">group</span><span class="text-sm">Staff Management</span>
+      </a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-500 font-medium hover:text-stone-800 hover:bg-stone-100/50 transition-all" href="leave-requests.html">
+        <span class="material-symbols-outlined">event_busy</span><span class="text-sm">Leave Requests</span>
+      </a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-500 font-medium hover:text-stone-800 hover:bg-stone-100/50 transition-all" href="schedule.html">
+        <span class="material-symbols-outlined">calendar_month</span><span class="text-sm">Schedule</span>
+      </a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-500 font-medium hover:text-stone-800 hover:bg-stone-100/50 transition-all" href="analytics.html">
+        <span class="material-symbols-outlined">analytics</span><span class="text-sm">Analytics</span>
+      </a>
+    </nav>
+    <div class="mt-auto space-y-2 pt-6 border-t border-stone-200/50">
+      <button class="primary-gradient w-full text-white py-3 rounded-xl font-sans font-semibold text-sm flex items-center justify-center gap-2" onclick="openAddStaffModal()">
+        <span class="material-symbols-outlined text-lg">person_add</span>Add Staff
+      </button>
+      <a class="flex items-center gap-4 px-4 py-2 text-stone-500 hover:text-stone-800 transition-colors" href="#">
+        <span class="material-symbols-outlined">settings</span><span class="text-sm">Settings</span>
+      </a>
+      <a class="flex items-center gap-4 px-4 py-2 text-stone-500 hover:text-error transition-colors" href="login.html">
+        <span class="material-symbols-outlined">logout</span><span class="text-sm">Sign Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md flex justify-between items-center px-12 py-6">
+      <div class="flex items-center gap-8 flex-1">
+        <h1 class="font-serif text-xl tracking-wide text-stone-900">Tassel Hair &amp; Beauty</h1>
+        <div class="relative w-full max-w-md">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">search</span>
+          <input class="w-full bg-surface-container-low border-none rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-1 focus:ring-primary/20" placeholder="Search staff members..." type="text" id="staffSearch">
+        </div>
+      </div>
+      <div class="flex items-center gap-6 ml-8">
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <p class="text-sm font-semibold text-stone-900" id="userName">Loading...</p>
+            <p class="text-[10px] text-stone-500 uppercase tracking-wider" id="userRole">Admin</p>
+          </div>
+          <div class="h-10 w-10 rounded-full overflow-hidden bg-primary/20 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary">person</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-12 overflow-y-auto">
+      <div class="max-w-7xl mx-auto">
+        <!-- Page Header -->
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <h1 class="text-4xl font-serif text-on-surface mb-2">Staff Management</h1>
+            <p class="text-on-surface-variant font-light max-w-md">Manage your team, track commissions, and view performance metrics.</p>
+          </div>
+          <button class="primary-gradient text-white px-8 py-3 rounded-lg text-sm font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2" onclick="openAddStaffModal()">
+            <span class="material-symbols-outlined text-lg">add</span>New Staff Member
+          </button>
+        </div>
+
+        <!-- Staff Table -->
+        <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_32px_rgba(0,0,0,0.02)]">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-50">
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] font-bold text-stone-400">Staff Member</th>
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] font-bold text-stone-400">Role</th>
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] font-bold text-stone-400">Specialties</th>
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] font-bold text-stone-400">Commission</th>
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] font-bold text-stone-400">Status</th>
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] font-bold text-stone-400 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100/50" id="staffTableBody">
+              <tr><td colspan="6" class="text-center py-12 text-stone-400">Loading staff members...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Staff Modal -->
+  <div id="addStaffModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-8">
+      <h2 class="font-serif text-2xl mb-6">Add New Staff Member</h2>
+      <form id="addStaffForm" class="space-y-4">
+        <input type="text" name="name" placeholder="Full Name" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-1 focus:ring-primary" required>
+        <input type="email" name="email" placeholder="Email Address" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-1 focus:ring-primary" required>
+        <input type="tel" name="phone" placeholder="Phone Number" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-1 focus:ring-primary" required>
+        <select name="role" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-1 focus:ring-primary">
+          <option value="staff">Staff</option>
+          <option value="admin">Admin</option>
+        </select>
+        <input type="text" name="specialties" placeholder="Specialties (comma separated)" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-1 focus:ring-primary">
+        <input type="number" name="commissionRate" placeholder="Commission Rate (%)" step="0.01" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-1 focus:ring-primary">
+        <input type="password" name="password" placeholder="Password" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-1 focus:ring-primary" required>
+        <div class="flex gap-4 pt-4">
+          <button type="submit" class="flex-1 primary-gradient text-white py-3 rounded-lg font-semibold">Add Staff</button>
+          <button type="button" onclick="closeAddStaffModal()" class="flex-1 bg-stone-200 text-stone-600 py-3 rounded-lg font-semibold">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    let authToken = localStorage.getItem('token');
+
+    async function loadStaff() {
+      try {
+        const res = await fetch(`${API_URL}/users/staff`, {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          const tbody = document.getElementById('staffTableBody');
+          tbody.innerHTML = data.staff.map(staff => `
+            <tr class="hover:bg-stone-50/50 transition-colors">
+              <td class="px-8 py-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary">person</span>
+                  </div>
+                  <div>
+                    <p class="font-serif text-lg leading-tight text-stone-800">${staff.name}</p>
+                    <p class="text-xs text-stone-400">${staff.email}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-8 py-6 text-sm text-stone-600 capitalize">${staff.role}</td>
+              <td class="px-8 py-6 text-sm text-stone-600">${staff.staffDetails?.specialties?.join(', ') || '-'}</td>
+              <td class="px-8 py-6 text-sm text-stone-600">${staff.staffDetails?.commissionRate || 0}%</td>
+              <td class="px-8 py-6">
+                <span class="px-3 py-1 ${staff.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-stone-100 text-stone-500'} text-[10px] font-bold uppercase tracking-widest rounded-full">
+                  ${staff.isActive ? 'Active' : 'Inactive'}
+                </span>
+              </td>
+              <td class="px-8 py-6 text-right space-x-2">
+                <button class="text-[11px] font-bold uppercase tracking-widest text-primary hover:bg-primary/5 px-4 py-2 rounded-md transition-all" onclick="editStaff('${staff._id}')">Edit</button>
+                <button class="text-[11px] font-bold uppercase tracking-widest text-stone-400 hover:text-error transition-all" onclick="toggleStaffStatus('${staff._id}', ${!staff.isActive})">${staff.isActive ? 'Deactivate' : 'Activate'}</button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      } catch (error) {
+        console.error('Error loading staff:', error);
+      }
+    }
+
+    async function openAddStaffModal() {
+      document.getElementById('addStaffModal').classList.add('flex');
+      document.getElementById('addStaffModal').classList.remove('hidden');
+    }
+
+    function closeAddStaffModal() {
+      document.getElementById('addStaffModal').classList.add('hidden');
+      document.getElementById('addStaffModal').classList.remove('flex');
+      document.getElementById('addStaffForm').reset();
+    }
+
+    document.getElementById('addStaffForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        role: formData.get('role'),
+        password: formData.get('password'),
+        staffDetails: {
+          specialties: formData.get('specialties')?.split(',').map(s => s.trim()) || [],
+          commissionRate: parseFloat(formData.get('commissionRate')) || 0
+        }
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (result.success) {
+          closeAddStaffModal();
+          loadStaff();
+        } else {
+          alert(result.message);
+        }
+      } catch (error) {
+        console.error('Error adding staff:', error);
+        alert('Failed to add staff member');
+      }
+    });
+
+    if (!authToken) {
+      window.location.href = 'login.html';
+    } else {
+      loadStaff();
+    }
+  </script>
+</body>
+</html>

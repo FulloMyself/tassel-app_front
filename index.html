@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tassel • Family Beauty & Barber Studio</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- fixed navigation -->
+  <nav>
+    <div class="logo">TASSEL<span>Hair & Beauty Studio</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#why">Why Tassel</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#barber">Barber</a></li>
+      <li><a href="#specials">Specials</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#location">Find us</a></li>
+      <li><a href="pricelists/Tassel Group — Full Services Price List 2026.pdf" target="_blank">Prices</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#" class="nav-btn" onclick="openBookingModal(); return false;"><i class="fas fa-calendar-check"></i> Book now</a>
+      <div class="user-menu" id="userMenu" style="display: none;">
+        <button class="user-btn" onclick="toggleUserDropdown()">
+          <i class="fas fa-user-circle"></i> <span id="userNameDisplay">Account</span> <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="user-dropdown" id="userDropdown">
+          <a href="#" onclick="showMyBookings(); return false;"><i class="fas fa-calendar-alt"></i> My Bookings</a>
+          <a href="#" onclick="showLoyaltyPoints(); return false;"><i class="fas fa-gem"></i> Loyalty Points</a>
+          <a href="#" onclick="showProfile(); return false;"><i class="fas fa-user"></i> Profile</a>
+          <hr>
+          <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+        </div>
+      </div>
+      <a href="#" class="login-btn" id="loginBtn" onclick="openLoginModal(); return false;"><i class="fas fa-sign-in-alt"></i> Login</a>
+    </div>
+  </nav>
+
+  <!-- floating book button — always visible -->
+  <a href="#" class="float-book" onclick="openBookingModal(); return false;"><i class="fas fa-calendar-check"></i> Book now</a>
+
+  <!-- Login Modal -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-modal-content">
+      <span class="login-modal-close" onclick="closeLoginModal()">&times;</span>
+      <div class="login-modal-header">
+        <h2>Welcome Back</h2>
+        <p>Login to manage your bookings and loyalty points</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> Email Address</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-submit">Login</button>
+        <p class="login-switch">Don't have an account? <a href="#" onclick="switchToRegister(); return false;">Register here</a></p>
+      </form>
+      <form id="registerForm" class="register-form" style="display: none;">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Full Name</label>
+          <input type="text" id="registerName" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> Email Address</label>
+          <input type="email" id="registerEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i> Phone Number</label>
+          <input type="tel" id="registerPhone" placeholder="072 960 5153" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="registerPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-submit">Register</button>
+        <p class="login-switch">Already have an account? <a href="#" onclick="switchToLogin(); return false;">Login here</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div class="bookings-modal" id="bookingsModal">
+    <div class="bookings-modal-content">
+      <span class="bookings-modal-close" onclick="closeBookingsModal()">&times;</span>
+      <div class="bookings-modal-header">
+        <h2>My Bookings</h2>
+        <p>View and manage your upcoming appointments</p>
+      </div>
+      <div id="bookingsList" class="bookings-list">
+        <div class="loading-spinner">Loading your bookings...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loyalty Points Modal -->
+  <div class="loyalty-modal" id="loyaltyModal">
+    <div class="loyalty-modal-content">
+      <span class="loyalty-modal-close" onclick="closeLoyaltyModal()">&times;</span>
+      <div class="loyalty-modal-header">
+        <h2>My Loyalty Points</h2>
+        <p>Earn points with every visit and redeem for discounts</p>
+      </div>
+      <div id="loyaltyContent" class="loyalty-content">
+        <div class="loading-spinner">Loading your loyalty points...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="profile-modal" id="profileModal">
+    <div class="profile-modal-content">
+      <span class="profile-modal-close" onclick="closeProfileModal()">&times;</span>
+      <div class="profile-modal-header">
+        <h2>My Profile</h2>
+        <p>Update your personal information</p>
+      </div>
+      <form id="profileForm" class="profile-form">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Full Name</label>
+          <input type="text" id="profileName" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i> Phone Number</label>
+          <input type="tel" id="profilePhone" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar-alt"></i> Birthday (Optional)</label>
+          <input type="date" id="profileBirthday">
+        </div>
+        <button type="submit" class="btn-submit">Update Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HERO CAROUSEL section (remains same) -->
+  <section id="hero" class="hero-carousel">
+    <!-- ... existing hero carousel content ... -->
+  </section>
+
+  <!-- ... all existing sections remain the same ... -->
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+  
+  <!-- API Integration Script -->
+  <script>
+    // API Configuration
+    const API_URL = 'https://your-backend-url.com/api'; // Update with your backend URL
+    let authToken = localStorage.getItem('token');
+    let currentUser = null;
+
+    // ========== AUTHENTICATION FUNCTIONS ==========
+    function openLoginModal() {
+      document.getElementById('loginModal').classList.add('show');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.remove('show');
+      document.getElementById('loginForm').reset();
+      document.getElementById('registerForm').reset();
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    }
+
+    function switchToRegister() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'block';
+    }
+
+    function switchToLogin() {
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    }
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch(`${API_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          authToken = data.token;
+          currentUser = data.user;
+          localStorage.setItem('token', authToken);
+          localStorage.setItem('user', JSON.stringify(currentUser));
+          updateUserInterface();
+          closeLoginModal();
+          showNotification('Login successful! Welcome back.', 'success');
+        } else {
+          showNotification(data.message || 'Login failed', 'error');
+        }
+      } catch (error) {
+        showNotification('Network error. Please try again.', 'error');
+      }
+    });
+
+    // Register
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const userData = {
+        name: document.getElementById('registerName').value,
+        email: document.getElementById('registerEmail').value,
+        phone: document.getElementById('registerPhone').value,
+        password: document.getElementById('registerPassword').value
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(userData)
+        });
+        const data = await res.json();
+        if (data.success) {
+          authToken = data.token;
+          currentUser = data.user;
+          localStorage.setItem('token', authToken);
+          localStorage.setItem('user', JSON.stringify(currentUser));
+          updateUserInterface();
+          closeLoginModal();
+          showNotification('Registration successful! Welcome to Tassel!', 'success');
+        } else {
+          showNotification(data.message || 'Registration failed', 'error');
+        }
+      } catch (error) {
+        showNotification('Network error. Please try again.', 'error');
+      }
+    });
+
+    // Logout
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      authToken = null;
+      currentUser = null;
+      updateUserInterface();
+      showNotification('You have been logged out.', 'info');
+    }
+
+    // Update UI based on login state
+    function updateUserInterface() {
+      const userMenu = document.getElementById('userMenu');
+      const loginBtn = document.getElementById('loginBtn');
+      
+      if (authToken && currentUser) {
+        userMenu.style.display = 'block';
+        loginBtn.style.display = 'none';
+        document.getElementById('userNameDisplay').textContent = currentUser.name.split(' ')[0];
+      } else {
+        userMenu.style.display = 'none';
+        loginBtn.style.display = 'inline-block';
+      }
+    }
+
+    // ========== USER FUNCTIONS ==========
+    function toggleUserDropdown() {
+      const dropdown = document.getElementById('userDropdown');
+      dropdown.classList.toggle('show');
+    }
+
+    async function showMyBookings() {
+      if (!authToken) {
+        openLoginModal();
+        return;
+      }
+      
+      const modal = document.getElementById('bookingsModal');
+      const bookingsList = document.getElementById('bookingsList');
+      bookingsList.innerHTML = '<div class="loading-spinner">Loading your bookings...</div>';
+      modal.classList.add('show');
+
+      try {
+        const res = await fetch(`${API_URL}/bookings`, {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const data = await res.json();
+        
+        if (data.success && data.bookings.length > 0) {
+          bookingsList.innerHTML = data.bookings.map(booking => `
+            <div class="booking-card">
+              <div class="booking-info">
+                <h4>${booking.service?.name || 'Service'}</h4>
+                <p><i class="fas fa-user"></i> Staff: ${booking.staff?.name || 'TBD'}</p>
+                <p><i class="fas fa-calendar"></i> ${new Date(booking.date).toLocaleDateString()} at ${booking.time}</p>
+                <p><i class="fas fa-tag"></i> Status: <span class="status-${booking.status}">${booking.status}</span></p>
+              </div>
+              ${booking.status === 'pending' ? `<button class="btn-cancel-booking" onclick="cancelBooking('${booking._id}')">Cancel Booking</button>` : ''}
+            </div>
+          `).join('');
+        } else {
+          bookingsList.innerHTML = '<p class="no-bookings">You have no bookings yet. <a href="#" onclick="openBookingModal(); return false;">Book now!</a></p>';
+        }
+      } catch (error) {
+        bookingsList.innerHTML = '<p class="error">Failed to load bookings. Please try again.</p>';
+      }
+    }
+
+    async function showLoyaltyPoints() {
+      if (!authToken) {
+        openLoginModal();
+        return;
+      }
+      
+      const modal = document.getElementById('loyaltyModal');
+      const loyaltyContent = document.getElementById('loyaltyContent');
+      loyaltyContent.innerHTML = '<div class="loading-spinner">Loading your loyalty points...</div>';
+      modal.classList.add('show');
+
+      try {
+        const res = await fetch(`${API_URL}/loyalty/me`, {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+          loyaltyContent.innerHTML = `
+            <div class="loyalty-card">
+              <div class="loyalty-points">
+                <span class="points-number">${data.points}</span>
+                <span class="points-label">Loyalty Points</span>
+              </div>
+              <div class="points-info">
+                <p>Earn 10 points for every R100 spent</p>
+                <p>100 points = R50 discount on your next visit</p>
+              </div>
+              ${data.transactions && data.transactions.length > 0 ? `
+                <div class="points-history">
+                  <h4>Recent Activity</h4>
+                  ${data.transactions.slice(0, 5).map(t => `
+                    <div class="history-item">
+                      <span>${t.description || t.source}</span>
+                      <span class="${t.points > 0 ? 'positive' : 'negative'}">${t.points > 0 ? '+' : ''}${t.points} points</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+      } catch (error) {
+        loyaltyContent.innerHTML = '<p class="error">Failed to load loyalty points.</p>';
+      }
+    }
+
+    async function showProfile() {
+      if (!authToken) {
+        openLoginModal();
+        return;
+      }
+      
+      const modal = document.getElementById('profileModal');
+      document.getElementById('profileName').value = currentUser.name;
+      document.getElementById('profilePhone').value = currentUser.phone || '';
+      document.getElementById('profileBirthday').value = currentUser.birthday || '';
+      modal.classList.add('show');
+    }
+
+    // Update profile
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const updatedData = {
+        name: document.getElementById('profileName').value,
+        phone: document.getElementById('profilePhone').value,
+        birthday: document.getElementById('profileBirthday').value
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/users/${currentUser.id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify(updatedData)
+        });
+        const data = await res.json();
+        if (data.success) {
+          currentUser = { ...currentUser, ...updatedData };
+          localStorage.setItem('user', JSON.stringify(currentUser));
+          updateUserInterface();
+          closeProfileModal();
+          showNotification('Profile updated successfully!', 'success');
+        }
+      } catch (error) {
+        showNotification('Failed to update profile.', 'error');
+      }
+    });
+
+    async function cancelBooking(bookingId) {
+      if (confirm('Are you sure you want to cancel this booking?')) {
+        try {
+          const res = await fetch(`${API_URL}/bookings/${bookingId}/status`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${authToken}`
+            },
+            body: JSON.stringify({ status: 'cancelled' })
+          });
+          const data = await res.json();
+          if (data.success) {
+            showNotification('Booking cancelled successfully.', 'success');
+            showMyBookings();
+          }
+        } catch (error) {
+          showNotification('Failed to cancel booking.', 'error');
+        }
+      }
+    }
+
+    // Close modals
+    function closeBookingsModal() {
+      document.getElementById('bookingsModal').classList.remove('show');
+    }
+    function closeLoyaltyModal() {
+      document.getElementById('loyaltyModal').classList.remove('show');
+    }
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('show');
+    }
+
+    // Show notification
+    function showNotification(message, type) {
+      const notification = document.createElement('div');
+      notification.className = `notification notification-${type}`;
+      notification.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i> ${message}`;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 4000);
+    }
+
+    // Check existing session on load
+    if (localStorage.getItem('token')) {
+      authToken = localStorage.getItem('token');
+      const savedUser = localStorage.getItem('user');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        updateUserInterface();
+      }
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('userDropdown');
+      const userBtn = document.querySelector('.user-btn');
+      if (dropdown && userBtn && !userBtn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('show');
+      }
+    });
+  </script>
+
+  <style>
+    /* Additional styles for user menu and modals */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .login-btn {
+      background: transparent;
+      color: var(--text);
+      padding: 10px 24px;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.2s;
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+    }
+    .login-btn:hover {
+      background: var(--gold);
+      color: white;
+    }
+    .user-menu {
+      position: relative;
+    }
+    .user-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 20px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .user-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      z-index: 100;
+      margin-top: 10px;
+    }
+    .user-dropdown.show {
+      display: block;
+    }
+    .user-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.8rem;
+      transition: background 0.2s;
+    }
+    .user-dropdown a:hover {
+      background: var(--soft);
+    }
+    .user-dropdown hr {
+      margin: 5px 0;
+      border-color: var(--soft);
+    }
+    .login-modal, .bookings-modal, .loyalty-modal, .profile-modal {
+      display: none;
+      position: fixed;
+      z-index: 1001;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+    }
+    .login-modal.show, .bookings-modal.show, .loyalty-modal.show, .profile-modal.show {
+      display: flex;
+    }
+    .login-modal-content, .bookings-modal-content, .loyalty-modal-content, .profile-modal-content {
+      background: var(--cream);
+      max-width: 450px;
+      width: 90%;
+      border-radius: 24px;
+      overflow: hidden;
+      animation: modalSlideIn 0.3s;
+    }
+    .bookings-modal-content {
+      max-width: 600px;
+    }
+    .login-modal-header, .bookings-modal-header, .loyalty-modal-header, .profile-modal-header {
+      background: var(--deep);
+      color: var(--cream);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .login-form, .register-form, .profile-form {
+      padding: 2rem;
+    }
+    .login-switch {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+    }
+    .login-switch a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .bookings-list {
+      padding: 1.5rem;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .booking-card {
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .booking-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .booking-card p {
+      font-size: 0.8rem;
+      margin: 0.3rem 0;
+    }
+    .status-pending { color: #f39c12; }
+    .status-confirmed { color: #27ae60; }
+    .status-completed { color: #3498db; }
+    .status-cancelled { color: #e74c3c; }
+    .btn-cancel-booking {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+    .loyalty-content {
+      padding: 2rem;
+      text-align: center;
+    }
+    .loyalty-card {
+      text-align: center;
+    }
+    .loyalty-points {
+      margin-bottom: 1.5rem;
+    }
+    .points-number {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      display: block;
+    }
+    .points-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .points-info {
+      background: var(--soft);
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      font-size: 0.8rem;
+    }
+    .points-history {
+      text-align: left;
+      margin-top: 1rem;
+    }
+    .points-history h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.8rem;
+    }
+    .history-item .positive { color: #27ae60; }
+    .history-item .negative { color: #e74c3c; }
+    .loading-spinner {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: white;
+      z-index: 2000;
+      animation: slideInRight 0.3s;
+    }
+    .notification-success { background: #27ae60; }
+    .notification-error { background: #e74c3c; }
+    .notification-info { background: #3498db; }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+
+  <!-- Booking Form Modal (existing) -->
+  <!-- Review Modal (existing) -->
+  
+</body>
+</html>
